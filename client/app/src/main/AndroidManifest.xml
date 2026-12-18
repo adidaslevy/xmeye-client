@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Neither of these is granted by a runtime dialog the app never makes:
+         - INTERNET is a "normal" permission: install-time, and the vendor SDK's sockets do not
+           connect without it.
+         - WRITE_EXTERNAL_STORAGE is only what the MediaStore inserts need on the APIs below scoped
+           storage (26-28), where it is a *dangerous* permission — it must be asked for at runtime
+           there, which the app does not do yet, so on such a device the first capture cannot land
+           (noted in notes/v1-checklist.md). maxSdkVersion keeps it out of the set everywhere it is
+           not needed: on 29+ the app contributes its own files to MediaStore with no permission at
+           all. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:name=".XmeyeApp"
+        android:allowBackup="false"
+        android:label="XMEye Client"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
